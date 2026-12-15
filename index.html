@@ -35,10 +35,15 @@ document.querySelector('#load .blink').addEventListener('animationiteration',put
   <div id="tools"><select id="jump" aria-label="Jump to a country"><option value="">Jump to…</option></select></div>
   <details id="follow" hidden open><summary>Following</summary><ul id="fl" class="rows"></ul></details>
   <details open><summary>Sports</summary><div id="sports"></div></details>
-  <details><summary>Plan a trip</summary><div class="sub">
+  <details><summary>Travel</summary><div class="sub" id="travel">
+    <div class="srow all"><span>🚆 Train stations <small>Europe</small></span><button class="sw2" data-t="s" aria-pressed="false" aria-label="Show train stations"></button></div>
+    <div class="srow all"><span>✈️ Airports</span><button class="sw2" data-t="a" aria-pressed="false" aria-label="Show airports"></button></div>
+    <p class="soon">Shown once you zoom in: airports from country level, main stations from region level, every station from city level.</p>
+    <details><summary>Plan a trip</summary><div class="sub">
     <details><summary>Destination</summary><p class="soon">Choose the city, ground or resort you're heading to. Coming soon.</p></details>
-    <details><summary>Travel</summary><p class="soon">Trains, flights and how to get to the ground. Coming soon.</p></details>
+    <details><summary>Getting there</summary><p class="soon">Trains, flights and how to get to the ground. Coming soon.</p></details>
     <details><summary>Activity</summary><p class="soon">Matches, races and slopes to fit into your trip. Coming soon.</p></details>
+    </div></details>
   </div></details>
 </div>
 <section id="pop" hidden aria-label="Leagues and teams"><header><button id="pback" hidden aria-label="Back to leagues">‹</button><h2 id="ptitle"></h2><button id="pclose" aria-label="Close panel">×</button></header><div id="pgrid"></div></section>

@@ -90,7 +90,13 @@ summary .st{margin-left:auto}summary .st+.sw2{margin-left:0}#sports summary::aft
 #card dl{margin:0;padding:12px 16px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 #card dt{color:var(--mute)}
 #card dd{margin:0;font-weight:500}
+#card .nx{margin:0 16px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#12161b}
+#card .nx .nxh{font:600 11px/1 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+#card .nx .vs{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:700}#card .nx .vs span{flex:1}#card .nx .vs span:last-child{text-align:right}#card .nx .vs b{color:var(--acc)}
+#card .nx .cd{margin:0 0 8px;font:700 20px/1.2 Roboto,sans-serif;color:var(--acc)}
+#card .nx dl{padding:0}#card .nx .note{margin:0}
 #card .note{margin:0 16px 12px;font-size:13px;color:var(--mute)}
+#card .trophy{display:flex;justify-content:center;padding:14px 0 0}#card .trophy svg{width:84px;height:84px}
 #card .links{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
 #card .links a{flex:1;text-align:center;padding:10px;border-radius:20px;border:1px solid var(--line);color:var(--acc);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
 #x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font-size:22px;cursor:pointer}
@@ -106,14 +112,23 @@ summary .st{margin-left:auto}summary .st+.sw2{margin-left:0}#sports summary::aft
 .lbl i.star{width:auto;height:auto;border-radius:0;background:none;color:var(--acc);margin-right:3px;font-style:normal;vertical-align:0}
 .leaflet-div-icon{background:none;border:0}
 .club-pin{background:none;border:0}
-.club-pin .pin{position:absolute;left:0;top:0;width:calc(var(--r)*2);height:calc(var(--r)*2);transform:translate(calc(-1*var(--r)),calc(-1*var(--r)));cursor:pointer}
+.tpin{background:none;border:0}
+.tpin .tp{position:absolute;left:0;top:0;width:16px;height:16px;transform:translate(-8px,-8px);cursor:pointer}
+.tpin .tp.big{width:22px;height:22px;transform:translate(-11px,-11px)}
+.tpin .tp svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.tpin .tl{position:absolute;left:0;top:0;transform:translate(14px,-50%);white-space:nowrap;font:500 11px/1.2 Roboto,sans-serif;color:#9ad1ff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;pointer-events:none}
+#travel .srow.all small{color:var(--mute);font-size:12px;font-weight:400}
+.club-pin.wide{--k:var(--kw,1)}
+.club-pin .pin{position:absolute;left:0;top:0;width:calc(var(--r)*2*var(--k,1));height:calc(var(--r)*2*var(--k,1));transform:translate(calc(-1*var(--r)*var(--k,1)),calc(-1*var(--r)*var(--k,1)));cursor:pointer}
 .club-pin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
-.club-pin .nm{position:absolute;left:0;top:0;transform:translate(calc(var(--r) + 5px),-50%);white-space:nowrap;font:500 12px/1.2 Roboto,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;cursor:pointer}
-.near .club-pin .pin{transform:translate(calc(var(--dx) - var(--r)),calc(-1*var(--r)))}
-.near .club-pin .nm{transform:translate(var(--right),calc(var(--dy) - 50%))}
+.club-pin .nm{position:absolute;left:0;top:0;transform:translate(calc(var(--r)*var(--k,1) + 5px),-50%);white-space:nowrap;font:500 12px/1.2 Roboto,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;cursor:pointer}
+.near .club-pin .pin{transform:translate(calc((var(--dx) - var(--r))*var(--k,1)),calc(-1*var(--r)*var(--k,1)))}
+.near .club-pin .nm{transform:translate(calc(var(--right)*var(--k,1)),calc(var(--dy) - 50%))}
 .club-pin .nm.big{font-weight:700;font-size:13px}
 .club-pin .nm.hide{visibility:hidden}
-.club-pin .nm.left,.near .club-pin .nm.left{transform:translate(calc(-100% - var(--r) - 5px),-50%)}
+.club-pin .nm.left,.near .club-pin .nm.left{transform:translate(calc(-100% - var(--r)*var(--k,1) - 5px),-50%)}
+.club-pin.tro .nm,.near .club-pin.tro .nm{transform:translate(calc(var(--right)*var(--k,1)),calc(var(--dy)*var(--k,1) - 50%));font-size:11px;color:#f5c400}
+.club-pin.tro .pin,.near .club-pin.tro .pin{transform:translate(calc((var(--dx) - var(--r))*var(--k,1)),calc((var(--ty) - var(--r))*var(--k,1)))}
 .club-pin:focus-visible .pin{outline:3px solid var(--acc);outline-offset:2px}
 .bub{background:none;border:0}
 .bub span{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;background:var(--acc);color:#111;font:700 14px/1 Roboto,sans-serif;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.5);cursor:pointer}
